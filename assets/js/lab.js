@@ -61,7 +61,7 @@
     var questionNote = h('span', {});
     var groupNotes = {
       Pricing: h('p', { class: 'field-hint lab-note-price', text: 'The per-token price from Stop 3 is not used here, because this lab sells a subscription.' }),
-      Compute: h('p', { class: 'field-hint lab-note-question' }, [questionNote, ' ', h('a', { href: '#/tour/1', text: 'Change it on Stop 1' }), '.'])
+      Compute: h('p', { class: 'field-hint lab-note-question' }, [questionNote, ' ', h('a', { href: '#tour--1', text: 'Change it on Stop 1' }), '.'])
     };
 
     var board = model.LEVER_GROUPS.map(function (group) {
@@ -253,11 +253,11 @@
   WDTC.sections.push({
     title: 'The Lab',
     text: 'All the levers on one board, with a full income statement, a waterfall, a sensitivity ranking and a breakeven chart.',
-    href: '#/lab',
+    href: '#lab',
     action: 'Open the Lab'
   });
 
-  WDTC.tour.afterLast.push({ href: '#/lab', text: 'Take these numbers to the Lab' });
+  WDTC.tour.afterLast.push({ href: '#lab', text: 'Take these numbers to the Lab' });
 
   WDTC.registerPage({
     nav: 'lab',

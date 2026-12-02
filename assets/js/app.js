@@ -28,13 +28,23 @@
         h('p', { class: 'kicker', text: 'Wrong turn' }),
         h('h1', { text: 'Page not found' }),
         h('p', { class: 'lede', text: 'There is nothing at this address. The rest of the site is one click away.' }),
-        h('a', { class: 'button primary', href: '#/', text: 'Back to Home' })
+        h('a', { class: 'button primary', href: '#home', text: 'Back to Home' })
       ]));
     }
   };
 
   function addressParts() {
-    return root.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    var currentHash = root.location.hash;
+    var hash = currentHash.replace(/^#\/?/, '');
+    if (currentHash.indexOf('#/') === 0) {
+      var legacyParts = hash.split('/').filter(Boolean);
+      var canonicalHash = legacyParts.length ? legacyParts.join('--') : 'home';
+      root.history.replaceState(null, '', root.location.pathname + root.location.search + '#' + canonicalHash);
+      return legacyParts;
+    }
+    if (!hash || hash === 'home') return [];
+
+    return hash.split('--').filter(Boolean);
   }
 
   function findPage(parts) {

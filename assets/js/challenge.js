@@ -34,7 +34,7 @@
   });
 
   function address(mission) {
-    return '#/challenge/' + mission.id;
+    return '#challenge--' + mission.id;
   }
 
   function totalStars() {
@@ -177,7 +177,7 @@
           h('div', { class: 'table-scroll' }, [table.el])
         ])
       ]),
-      h('div', { class: 'stop-nav' }, [h('a', { class: 'button', href: '#/challenge', text: 'All missions' })].concat(
+      h('div', { class: 'stop-nav' }, [h('a', { class: 'button', href: '#challenge', text: 'All missions' })].concat(
         next ? [h('a', { class: 'button', href: address(next), text: 'Next mission' })] : []))
     ]));
 
@@ -211,7 +211,7 @@
   WDTC.sections.push({
     title: 'The Challenge',
     text: 'Five missions for a finance lead. Hit the goal by moving as few levers as you can and collect up to ' + TOTAL_STARS + ' stars.',
-    href: '#/challenge',
+    href: '#challenge',
     action: 'Open the Challenge',
     progress: function () { return 'Stars: ' + totalStars() + ' of ' + TOTAL_STARS; }
   });

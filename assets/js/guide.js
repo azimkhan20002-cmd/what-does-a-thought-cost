@@ -11,14 +11,14 @@
 
   /* Where a term can be seen at work. */
   var PLACES = {
-    stop1: ['#/tour/1', 'Stop 1'],
-    stop2: ['#/tour/2', 'Stop 2'],
-    stop3: ['#/tour/3', 'Stop 3'],
-    stop5: ['#/tour/5', 'Stop 5'],
-    stop6: ['#/tour/6', 'Stop 6'],
-    lab: ['#/lab', 'the Lab'],
-    challenge: ['#/challenge', 'the Challenge'],
-    method: ['#/method', 'Method']
+    stop1: ['#tour--1', 'Stop 1'],
+    stop2: ['#tour--2', 'Stop 2'],
+    stop3: ['#tour--3', 'Stop 3'],
+    stop5: ['#tour--5', 'Stop 5'],
+    stop6: ['#tour--6', 'Stop 6'],
+    lab: ['#lab', 'the Lab'],
+    challenge: ['#challenge', 'the Challenge'],
+    method: ['#method', 'Method']
   };
 
   var KINDS = ['AI', 'Finance', 'This site'];
@@ -190,7 +190,7 @@
   WDTC.sections.push({
     title: 'The Field Guide',
     text: TERMS.length + ' terms in plain words, with a search, and every formula filled in with your own numbers.',
-    href: '#/guide',
+    href: '#guide',
     action: 'Open the Field Guide'
   });
 
