@@ -23,7 +23,7 @@
   }
 
   function address(n) {
-    return '#/tour/' + n;
+    return '#tour--' + n;
   }
 
   function rememberVisit(n) {
@@ -54,7 +54,7 @@
     if (n < stops.length) links.push(h('a', { class: 'button primary', href: address(n + 1), text: 'Next stop' }));
     else {
       afterLast.forEach(function (link) { links.push(h('a', { class: 'button primary', href: link.href, text: link.text })); });
-      links.push(h('a', { class: 'button' + (afterLast.length ? '' : ' primary'), href: '#/', text: 'Back to Home' }));
+      links.push(h('a', { class: 'button' + (afterLast.length ? '' : ' primary'), href: '#home', text: 'Back to Home' }));
     }
     return h('div', { class: 'stop-nav' }, links);
   }
@@ -64,7 +64,7 @@
   WDTC.sections.push({
     title: 'The Tour',
     text: 'Six stops, one idea per screen. Follow one answer from your keyboard to the income statement.',
-    href: '#/tour',
+    href: '#tour',
     action: 'Open the Tour',
     progress: function () { return 'Tour: ' + visitedStops().length + ' of ' + stops.length + ' stops visited'; }
   });

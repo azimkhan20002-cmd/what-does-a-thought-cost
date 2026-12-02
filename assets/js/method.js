@@ -113,7 +113,7 @@
   WDTC.sections.push({
     title: 'Method',
     text: 'What the model simplifies, where the numbers come from, and how to erase everything this site has saved.',
-    href: '#/method',
+    href: '#method',
     action: 'Read the Method'
   });
 
