@@ -9,6 +9,12 @@
   <script>
     /* Set the day or night look before the page is drawn, so it never flashes the wrong one. */
     (function () {
+      var currentHash = window.location.hash;
+      if (currentHash.indexOf('#/') === 0) {
+        var legacyRoute = currentHash.slice(2).split('/').filter(Boolean).join('--') || 'home';
+        window.history.replaceState(null, '', window.location.pathname + window.location.search + '#' + legacyRoute);
+      }
+
       var theme = '';
       try { theme = (JSON.parse(localStorage.getItem('wdtc.v1')) || {}).theme; } catch (error) { theme = ''; }
       if (theme !== 'day' && theme !== 'night') {
